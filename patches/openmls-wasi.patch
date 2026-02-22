@@ -1,0 +1,108 @@
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index 428ab378d..d2918d2b0 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -39,6 +39,7 @@ jobs:
+           - aarch64-apple-ios
+           # WASM
+           - wasm32-unknown-unknown
++          - wasm32-wasip1
+         include:
+           # Compile iOS sim on macOS
+           - os: macos-latest
+@@ -64,8 +65,11 @@ jobs:
+       - name: Build (wasm)
+         if: matrix.arch == 'wasm32-unknown-unknown'
+         run: cargo build $TEST_MODE --verbose --target ${{ matrix.arch }} -p openmls -F js
++      - name: Build (wasi)
++        if: matrix.arch == 'wasm32-wasip1'
++        run: cargo build $TEST_MODE --verbose --target ${{ matrix.arch }} -p openmls -F wasi
+       - name: Build
+-        if: ${{ matrix.arch != 'wasm32-unknown-unknown'  }} 
++        if: ${{ matrix.arch != 'wasm32-unknown-unknown' && matrix.arch != 'wasm32-wasip1'  }} 
+         run: cargo build $TEST_MODE --verbose --target ${{ matrix.arch }} -p openmls
+ 
+   # Check feature powerset
+diff --git a/.github/workflows/tests.yml b/.github/workflows/tests.yml
+index 6eeb49c5b..c7a2edf9a 100644
+--- a/.github/workflows/tests.yml
++++ b/.github/workflows/tests.yml
+@@ -78,3 +78,20 @@ jobs:
+         run: |
+           export CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER=$HOME/.cargo-install/wasm-bindgen-cli/bin/wasm-bindgen-test-runner
+           cargo test -p openmls -vv --target wasm32-unknown-unknown -F js,js-test
++
++  wasi:
++    runs-on: "ubuntu-latest"
++    steps:
++      # Checkout
++      - uses: actions/checkout@v6
++        with:
++          ref: ${{ github.event.pull_request.head.sha }}
++      - uses: Swatinem/rust-cache@v2
++
++      # Install toolchain
++      - uses: dtolnay/rust-toolchain@stable
++        with:
++          targets: wasm32-wasip1
++
++      - name: Check wasm32-wasip1 on linux
++        run: cargo check -p openmls -vv --target wasm32-wasip1 -F wasi
+diff --git a/README.md b/README.md
+index 5254ba249..4396f03a6 100644
+--- a/README.md
++++ b/README.md
+@@ -62,7 +62,8 @@ OpenMLS provides the following features
+ 
+ - **extensions-draft-08**: enable features defined in [MLS extensions draft-08](https://messaginglayersecurity.rocks/mls-extensions/draft-ietf-mls-extensions.html)
+ - **fork-resolution**: helper functionality for [resolving forks](https://book.openmls.tech/user_manual/fork-resolution.html).
+-- **js**: enable compilation to wasm
++- **js**: enable compilation to `wasm32-unknown-unknown` (browser-style WebAssembly)
++- **wasi**: enable compilation to `wasm32-wasi*` targets (e.g. `wasm32-wasip1`)
+ 
+ <details>
+ <summary>Developer features</summary>
+diff --git a/openmls/Cargo.toml b/openmls/Cargo.toml
+index b14c3bf80..f1d9d9bab 100644
+--- a/openmls/Cargo.toml
++++ b/openmls/Cargo.toml
+@@ -75,6 +75,7 @@ js = [
+     # enable randomness source
+     "getrandom/wasm_js",
+ ]
++wasi = []
+ 
+ js-test = [
+     "dep:getrandom_old",
+diff --git a/openmls/src/key_packages/lifetime.rs b/openmls/src/key_packages/lifetime.rs
+index ba5fe89f5..ef64da0a8 100644
+--- a/openmls/src/key_packages/lifetime.rs
++++ b/openmls/src/key_packages/lifetime.rs
+@@ -1,6 +1,6 @@
+-#[cfg(target_arch = "wasm32")]
++#[cfg(all(target_arch = "wasm32", target_os = "unknown", feature = "js"))]
+ use fluvio_wasm_timer::{SystemTime, UNIX_EPOCH};
+-#[cfg(not(target_arch = "wasm32"))]
++#[cfg(not(all(target_arch = "wasm32", target_os = "unknown", feature = "js")))]
+ use std::time::{SystemTime, UNIX_EPOCH};
+ 
+ use serde::{Deserialize, Serialize};
+diff --git a/openmls/src/lib.rs b/openmls/src/lib.rs
+index c46e5d760..af3f864a3 100644
+--- a/openmls/src/lib.rs
++++ b/openmls/src/lib.rs
+@@ -145,8 +145,12 @@
+ #![deny(rustdoc::private_intra_doc_links)]
+ #![cfg(any(target_pointer_width = "32", target_pointer_width = "64",))]
+ 
+-#[cfg(all(target_arch = "wasm32", not(feature = "js")))]
+-compile_error!("In order for OpenMLS to build for WebAssembly, JavaScript APIs must be available (for access to secure randomness and the current time). This can be signalled by setting the `js` feature on OpenMLS.");
++#[cfg(all(
++    target_arch = "wasm32",
++    target_os = "unknown",
++    not(feature = "js")
++))]
++compile_error!("In order for OpenMLS to build for `wasm32-unknown-unknown`, JavaScript APIs must be available (for access to secure randomness and the current time). This can be signalled by setting the `js` feature on OpenMLS.");
+ 
+ // === Testing ===
+ 

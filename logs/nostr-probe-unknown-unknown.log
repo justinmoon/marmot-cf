@@ -1,0 +1,124 @@
+   Compiling wasm-bindgen-shared v0.2.111
+   Compiling stable_deref_trait v1.2.1
+   Compiling rustversion v1.0.22
+   Compiling bumpalo v3.20.2
+   Compiling unicode-ident v1.0.24
+   Compiling cfg-if v1.0.4
+   Compiling once_cell v1.21.3
+   Compiling writeable v0.6.2
+   Compiling litemap v0.8.1
+   Compiling proc-macro2 v1.0.106
+   Compiling typenum v1.19.0
+   Compiling serde_core v1.0.228
+   Compiling generic-array v0.14.7
+   Compiling icu_properties_data v2.1.2
+   Compiling zerocopy v0.8.39
+   Compiling icu_normalizer_data v2.1.1
+   Compiling serde v1.0.228
+   Compiling smallvec v1.15.1
+   Compiling bitcoin-io v0.1.4
+   Compiling zmij v1.0.21
+   Compiling secp256k1-sys v0.10.1
+   Compiling percent-encoding v2.3.2
+   Compiling arrayvec v0.7.6
+   Compiling utf8_iter v1.0.4
+   Compiling serde_json v1.0.149
+   Compiling quote v1.0.44
+   Compiling syn v2.0.117
+   Compiling hex-conservative v0.2.2
+   Compiling form_urlencoded v1.2.2
+   Compiling memchr v2.8.0
+   Compiling itoa v1.0.17
+   Compiling hex v0.4.3
+   Compiling base64 v0.22.1
+   Compiling bech32 v0.11.1
+   Compiling synstructure v0.13.2
+   Compiling zerofrom-derive v0.1.6
+   Compiling yoke-derive v0.8.1
+   Compiling zerovec-derive v0.11.2
+   Compiling displaydoc v0.2.5
+   Compiling serde_derive v1.0.228
+   Compiling zerofrom v0.1.6
+   Compiling block-padding v0.3.3
+   Compiling crypto-common v0.1.7
+   Compiling inout v0.1.4
+   Compiling cipher v0.4.4
+   Compiling chacha20 v0.9.1
+   Compiling ppv-lite86 v0.2.21
+warning: secp256k1-sys@0.10.1: error: unable to create target: 'No available targets are compatible with triple "wasm32-unknown-unknown"'
+warning: secp256k1-sys@0.10.1: 1 error generated.
+warning: secp256k1-sys@0.10.1: error: unable to create target: 'No available targets are compatible with triple "wasm32-unknown-unknown"'
+warning: secp256k1-sys@0.10.1: 1 error generated.
+error: failed to run custom build command for `secp256k1-sys v0.10.1`
+
+Caused by:
+  process didn't exit successfully: `/Users/justin/code/pika/worktrees/fly-wasm/todos/wasm-poc/nostr-probe/target/debug/build/secp256k1-sys-ec37c8e3a70c9d79/build-script-build` (exit status: 1)
+  --- stdout
+  OUT_DIR = Some(/Users/justin/code/pika/worktrees/fly-wasm/todos/wasm-poc/nostr-probe/target/wasm32-unknown-unknown/debug/build/secp256k1-sys-989838e0bbdd0369/out)
+  OPT_LEVEL = Some(0)
+  TARGET = Some(wasm32-unknown-unknown)
+  CARGO_ENCODED_RUSTFLAGS = Some()
+  HOST = Some(aarch64-apple-darwin)
+  cargo:rerun-if-env-changed=CC_wasm32-unknown-unknown
+  CC_wasm32-unknown-unknown = None
+  cargo:rerun-if-env-changed=CC_wasm32_unknown_unknown
+  CC_wasm32_unknown_unknown = None
+  cargo:rerun-if-env-changed=TARGET_CC
+  TARGET_CC = None
+  cargo:rerun-if-env-changed=CC
+  CC = Some(clang)
+  cargo:rerun-if-env-changed=CC_KNOWN_WRAPPER_CUSTOM
+  CC_KNOWN_WRAPPER_CUSTOM = None
+  RUSTC_WRAPPER = None
+  cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+  CRATE_CC_NO_DEFAULTS = None
+  DEBUG = Some(true)
+  cargo:rerun-if-env-changed=CFLAGS
+  CFLAGS = None
+  cargo:rerun-if-env-changed=TARGET_CFLAGS
+  TARGET_CFLAGS = None
+  cargo:rerun-if-env-changed=CFLAGS_wasm32_unknown_unknown
+  CFLAGS_wasm32_unknown_unknown = None
+  cargo:rerun-if-env-changed=CFLAGS_wasm32-unknown-unknown
+  CFLAGS_wasm32-unknown-unknown = None
+  OUT_DIR = Some(/Users/justin/code/pika/worktrees/fly-wasm/todos/wasm-poc/nostr-probe/target/wasm32-unknown-unknown/debug/build/secp256k1-sys-989838e0bbdd0369/out)
+  cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+  CRATE_CC_NO_DEFAULTS = None
+  TARGET = Some(wasm32-unknown-unknown)
+  HOST = Some(aarch64-apple-darwin)
+  cargo:rerun-if-env-changed=CFLAGS
+  CFLAGS = None
+  cargo:rerun-if-env-changed=TARGET_CFLAGS
+  TARGET_CFLAGS = None
+  cargo:rerun-if-env-changed=CFLAGS_wasm32_unknown_unknown
+  CFLAGS_wasm32_unknown_unknown = None
+  cargo:rerun-if-env-changed=CFLAGS_wasm32-unknown-unknown
+  CFLAGS_wasm32-unknown-unknown = None
+  OUT_DIR = Some(/Users/justin/code/pika/worktrees/fly-wasm/todos/wasm-poc/nostr-probe/target/wasm32-unknown-unknown/debug/build/secp256k1-sys-989838e0bbdd0369/out)
+  cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+  CRATE_CC_NO_DEFAULTS = None
+  TARGET = Some(wasm32-unknown-unknown)
+  HOST = Some(aarch64-apple-darwin)
+  cargo:rerun-if-env-changed=CFLAGS
+  CFLAGS = None
+  cargo:rerun-if-env-changed=TARGET_CFLAGS
+  TARGET_CFLAGS = None
+  cargo:rerun-if-env-changed=CFLAGS_wasm32_unknown_unknown
+  CFLAGS_wasm32_unknown_unknown = None
+  cargo:rerun-if-env-changed=CFLAGS_wasm32-unknown-unknown
+  CFLAGS_wasm32-unknown-unknown = None
+  cargo:warning=error: unable to create target: 'No available targets are compatible with triple "wasm32-unknown-unknown"'
+  cargo:warning=1 error generated.
+  cargo:warning=error: unable to create target: 'No available targets are compatible with triple "wasm32-unknown-unknown"'
+  cargo:warning=1 error generated.
+
+  --- stderr
+
+
+  error occurred in cc-rs: command did not execute successfully (status code exit status: 1): LC_ALL="C" "clang" "-O0" "-ffunction-sections" "-fdata-sections" "-fno-exceptions" "-g" "-fno-omit-frame-pointer" "--target=wasm32-unknown-unknown" "-I" "depend/secp256k1/" "-I" "depend/secp256k1/include" "-I" "depend/secp256k1/src" "-I" "wasm/wasm-sysroot" "-I" "wasm/wasm-sysroot" "-Wall" "-Wextra" "-DSECP256K1_API=" "-DENABLE_MODULE_ECDH=1" "-DENABLE_MODULE_SCHNORRSIG=1" "-DENABLE_MODULE_EXTRAKEYS=1" "-DENABLE_MODULE_ELLSWIFT=1" "-Dprintf(...)=" "-DECMULT_GEN_PREC_BITS=4" "-DECMULT_WINDOW_SIZE=15" "-DUSE_EXTERNAL_DEFAULT_CALLBACKS=1" "-o" "/Users/justin/code/pika/worktrees/fly-wasm/todos/wasm-poc/nostr-probe/target/wasm32-unknown-unknown/debug/build/secp256k1-sys-989838e0bbdd0369/out/feda9fcdfe63d077-wasm.o" "-c" "wasm/wasm.c"
+
+
+warning: build failed, waiting for other jobs to finish...

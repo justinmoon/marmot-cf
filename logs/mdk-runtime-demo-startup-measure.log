@@ -1,0 +1,7 @@
+    Finished `release` profile [optimized] target(s) in 0.18s
+     Running `crates/startup-baseline/target/release/measure_startup /Users/justin/code/marmot-cf/crates/mdk-runtime-demo/target/wasm32-wasip1/release/mdk-runtime-demo.wasm /Users/justin/code/marmot-cf/crates/mdk-runtime-demo/target/release/mdk-runtime-demo`
+iterations: 100
+wasm compile: median=138.355 ms avg=144.998 ms
+wasm instantiate+run: median=4.208 ms avg=4.225 ms
+wasm total (compile+run): median=142.528 ms avg=149.223 ms
+native process startup: median=3.279 ms avg=3.349 ms

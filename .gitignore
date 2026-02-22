@@ -1,0 +1,12 @@
+# Rust
+**/target/
+
+# Bootstrap deps
+.deps/
+
+# Worker outputs
+**/.wrangler/
+**/node_modules/
+
+# Logs from local runs (tracked baseline logs are in logs/)
+*.tmp

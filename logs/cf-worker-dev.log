@@ -1,0 +1,10 @@
+
+ ⛅️ wrangler 4.67.0
+───────────────────
+⎔ Starting local server...
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1musing deprecated parameters for the initialization function; pass a single object instead[0m
+
+
+[wrangler:info] Ready on http://localhost:8787
+[wrangler:info] GET / 200 OK (67ms)
+[wrangler:info] GET / 200 OK (9ms)

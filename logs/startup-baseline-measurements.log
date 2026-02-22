@@ -1,0 +1,5 @@
+iterations: 200
+wasm compile: median=4.492 ms avg=4.529 ms
+wasm instantiate+run: median=0.064 ms avg=0.069 ms
+wasm total (compile+run): median=4.547 ms avg=4.597 ms
+native process startup: median=1.210 ms avg=3.733 ms

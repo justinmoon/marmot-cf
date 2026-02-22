@@ -1,0 +1,13 @@
+diff --git a/crates/mdk-core/Cargo.toml b/crates/mdk-core/Cargo.toml
+index 94413fb..9235438 100644
+--- a/crates/mdk-core/Cargo.toml
++++ b/crates/mdk-core/Cargo.toml
+@@ -16,6 +16,8 @@ categories = ["cryptography", "network-programming"]
+ default = []
+ mip04 = []
+ debug-examples = []
++openmls-js = ["openmls/js"]
++openmls-wasi = ["openmls/wasi"]
+ 
+ [dependencies]
+ hex = { workspace = true, features = ["std"] }

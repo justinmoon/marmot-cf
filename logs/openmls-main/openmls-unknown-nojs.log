@@ -1,0 +1,8 @@
+    Checking openmls v0.8.1 (/Users/justin/code/marmot-cf/.deps/openmls/openmls)
+error: In order for OpenMLS to build for `wasm32-unknown-unknown`, JavaScript APIs must be available (for access to secure randomness and the current time). This can be signalled by setting the `js` feature on OpenMLS.
+   --> openmls/src/lib.rs:153:1
+    |
+153 | compile_error!("In order for OpenMLS to build for `wasm32-unknown-unknown`, JavaScript APIs must be available (for access to secure randomness and the current time). This can be signalled by setting the `js` feature on OpenMLS.");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `openmls` (lib) due to 1 previous error

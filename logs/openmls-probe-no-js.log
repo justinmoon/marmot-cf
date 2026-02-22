@@ -1,0 +1,53 @@
+    Updating crates.io index
+     Locking 64 packages to latest compatible versions
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.44
+   Compiling serde_core v1.0.228
+   Compiling crossbeam-utils v0.8.21
+   Compiling serde v1.0.228
+   Compiling rayon-core v1.13.0
+   Compiling thiserror v2.0.18
+   Compiling either v1.15.0
+   Compiling log v0.4.29
+   Compiling crossbeam-epoch v0.9.18
+   Compiling crossbeam-deque v0.8.6
+   Compiling rayon v1.11.0
+   Compiling syn v2.0.117
+   Compiling serde_bytes v0.11.19
+   Compiling zeroize_derive v1.4.3
+   Compiling serde_derive v1.0.228
+   Compiling tls_codec_derive v0.4.2
+   Compiling thiserror-impl v2.0.18
+   Compiling zeroize v1.8.2
+   Compiling tls_codec v0.4.2
+   Compiling openmls_traits v0.5.0
+   Compiling openmls v0.8.1
+error: In order for OpenMLS to build for WebAssembly, JavaScript APIs must be available (for access to secure randomness and the current time). This can be signalled by setting the `js` feature on OpenMLS.
+   --> /Users/justin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openmls-0.8.1/src/lib.rs:149:1
+    |
+149 | compile_error!("In order for OpenMLS to build for WebAssembly, JavaScript APIs must be available (for access to secure randomness and the current time). This can be signalled by setting the `js` feature on OpenMLS.");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0432]: unresolved import `fluvio_wasm_timer`
+ --> /Users/justin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openmls-0.8.1/src/key_packages/lifetime.rs:2:5
+  |
+2 | use fluvio_wasm_timer::{SystemTime, UNIX_EPOCH};
+  |     ^^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `fluvio_wasm_timer`
+  |
+  = help: if you wanted to use a crate named `fluvio_wasm_timer`, use `cargo add fluvio_wasm_timer` to add it to your `Cargo.toml`
+
+error[E0282]: type annotations needed
+  --> /Users/justin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openmls-0.8.1/src/key_packages/lifetime.rs:88:19
+   |
+88 |             .map(|duration| duration.as_secs())
+   |                   ^^^^^^^^  -------- type must be known at this point
+   |
+help: consider giving this closure parameter an explicit type
+   |
+88 |             .map(|duration: /* Type */| duration.as_secs())
+   |                           ++++++++++++
+
+Some errors have detailed explanations: E0282, E0432.
+For more information about an error, try `rustc --explain E0282`.
+error: could not compile `openmls` (lib) due to 3 previous errors
