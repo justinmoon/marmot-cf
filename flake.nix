@@ -47,11 +47,13 @@
           ];
 
           shellHook = ''
-            # Use wrapped host toolchain and add clang builtin headers explicitly.
+            # Use wrapped host toolchain; only add extra clang headers on Darwin.
             export CC=cc
             export CXX=c++
-            export CFLAGS="-I ${pkgs.llvmPackages_20.libclang.lib}/lib/clang/20/include/"
-            export CXXFLAGS="-I ${pkgs.llvmPackages_20.libclang.lib}/lib/clang/20/include/"
+            if [ "$(uname -s)" = "Darwin" ]; then
+              export CFLAGS="-I ${pkgs.llvmPackages_20.libclang.lib}/lib/clang/20/include/"
+              export CXXFLAGS="-I ${pkgs.llvmPackages_20.libclang.lib}/lib/clang/20/include/"
+            fi
 
             export CC_wasm32_unknown_unknown="${pkgs.llvmPackages_20.clang-unwrapped}/bin/clang-20"
             export CFLAGS_wasm32_unknown_unknown="-I ${pkgs.llvmPackages_20.libclang.lib}/lib/clang/20/include/ -Wno-macro-redefined"
